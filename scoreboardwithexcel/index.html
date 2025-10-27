@@ -1,0 +1,38 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Live Scoreboard</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; }
+    table { margin: auto; border-collapse: collapse; }
+    th, td { border: 1px solid #000; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Live Scoreboard</h1>
+  <table id="leaderboard">
+    <thead>
+      <tr><th>Team</th><th>Score</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    async function fetchLeaderboard() {
+      const res = await fetch('http://localhost:3000/leaderboard');
+      const data = await res.json();
+      const tbody = document.querySelector("#leaderboard tbody");
+      tbody.innerHTML = '';
+      data.sort((a, b) => b.Score - a.Score).forEach(row => {
+        tbody.innerHTML += `<tr><td>${row.Team}</td><td>${row.Score}</td></tr>`;
+      });
+    }
+
+    // Initial fetch and every 5 seconds
+    fetchLeaderboard();
+    setInterval(fetchLeaderboard, 5000);
+  </script>
+</body>
+</html>
